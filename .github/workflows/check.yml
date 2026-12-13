@@ -1,0 +1,27 @@
+name: DockCheck
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - name: Test and build CLI
+        run: |
+          go vet ./...
+          go test ./...
+          go build -o dockcheck .
+      - name: Build service and run CTest
+        run: docker build -t localhost/dockcheck:dev service
+      - name: Check protocol and shutdown
+        run: |
+          python3 smoke.py
+          for scenario in graceful delayed unready; do
+            ./dockcheck check --case "$scenario"
+          done

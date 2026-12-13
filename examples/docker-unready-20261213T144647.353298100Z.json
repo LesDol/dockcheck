@@ -1,0 +1,34 @@
+{
+  "Started": "2026-12-13T14:46:47.3532981Z",
+  "Engine": "docker",
+  "Version": "Client:\n Version:           29.7.2\n API version:       1.55\n Go version:        go1.26.5\n Git commit:        a7dcaa6\n Built:             Wed Aug  5 18:31:33 2026\n OS/Arch:           windows/amd64\n Context:           desktop-linux\n\nServer: Docker Desktop 4.86.0 (236216)\n Engine:\n  Version:          29.7.2\n  API version:      1.55 (minimum version 1.40)\n  Go version:       go1.26.5\n  Git commit:       6a43e3d\n  Built:            Wed Aug  5 18:28:36 2026\n  OS/Arch:          linux/amd64\n  Experimental:     false\n containerd:\n  Version:          v2.2.5\n  GitCommit:        e53c7c1516c3b2bff98eb76f1f4117477e6f4e66\n runc:\n  Version:          1.3.6\n  GitCommit:        v1.3.6-0-g491b69ba\n docker-init:\n  Version:          0.19.0\n  GitCommit:        de40ad0",
+  "Mode": "rootful",
+  "Platform": "windows/amd64",
+  "Image": "localhost/dockcheck:dev",
+  "Case": "unready",
+  "Expected": "PONG deadline expires while service stays alive, then clean stop",
+  "TimeoutMS": 3000,
+  "Observed": {
+    "ContainerID": "60a446d49f68755acd4c3c561512b59f64fab584ad29a4186c0ad51166a88ed9",
+    "Address": "127.0.0.1:60526",
+    "Pong": false,
+    "ReadinessError": "context deadline exceeded waiting for PONG: read tcp4 127.0.0.1:60543-\u003e127.0.0.1:60526: i/o timeout",
+    "StopMS": 353,
+    "Snapshot": {
+      "Image": "sha256:4487db896bd29929e6bd07359f01ddddd0bc8590a5ee2ba48c3048e3d6a00892",
+      "State": {
+        "Status": "exited",
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "Error": "",
+        "FinishedAt": "2026-12-13T14:46:53.103888818Z"
+      }
+    },
+    "Events": [
+      "TERM_RECEIVED",
+      "EXIT_CLEAN"
+    ]
+  },
+  "Verdict": "PASS",
+  "Reason": "clean shutdown observed"
+}

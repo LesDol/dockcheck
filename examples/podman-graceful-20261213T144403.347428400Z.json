@@ -1,0 +1,22 @@
+{
+  "Started": "2026-12-13T14:44:03.3474284Z",
+  "Engine": "podman",
+  "Version": "",
+  "Mode": "",
+  "Platform": "windows/amd64",
+  "Image": "localhost/dockcheck:dev",
+  "Case": "graceful",
+  "Expected": "PONG, TERM_RECEIVED, EXIT_CLEAN, exit 0, no OOM",
+  "TimeoutMS": 3000,
+  "Observed": {
+    "ContainerID": "",
+    "Address": "",
+    "Pong": false,
+    "ReadinessError": "",
+    "StopMS": 0,
+    "Snapshot": null,
+    "Events": null
+  },
+  "Verdict": "ERROR",
+  "Reason": "podman version: exec: \"podman\": executable file not found in %PATH% "
+}

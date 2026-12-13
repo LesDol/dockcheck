@@ -1,0 +1,13 @@
+/reports/
+/dist/
+/dockcheck
+/dockcheck.exe
+/build/
+/service/build/
+.env
+.env.*
+__pycache__/
+.idea/
+.vscode/
+*.log
+*.deb
